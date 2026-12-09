@@ -19,7 +19,7 @@
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 border border-primary-100 dark:border-primary-800">
                     {{ $disease->vegetable->name }}
                 </span>
-                <span class="text-xs text-slate-400 dark:text-slate-500 italic">
+                <span class="text-xs text-slate-400 dark:text-slate-300 italic">
                     {{ $disease->vegetable->scientific_name }}
                 </span>
             </div>
@@ -41,7 +41,7 @@
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
             {{ $disease->name }}
         </h2>
-        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
+        <p class="text-xs text-slate-400 dark:text-slate-300 mt-1">
             Panduan patologi dan proteksi tanaman hortikultura untuk budidaya intensif & urban farming.
         </p>
 
@@ -69,7 +69,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Gejala Visual & Morfologi Serangan</h3>
-                    <p class="text-xs text-slate-400 dark:text-slate-500">Tanda-tanda kerusakan pada daun, batang, tajuk, atau buah</p>
+                    <p class="text-xs text-slate-400 dark:text-slate-300">Tanda-tanda kerusakan pada daun, batang, tajuk, atau buah</p>
                 </div>
             </div>
             <div class="p-4 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-100/60 dark:border-amber-900/40 text-sm text-slate-700 dark:text-amber-100 leading-relaxed whitespace-pre-line">
@@ -85,7 +85,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Penanganan Organik, Agens Hayati & Kultur Teknis</h3>
-                    <p class="text-xs text-slate-400 dark:text-slate-500">Pengendalian ramah lingkungan, biopestisida, dan mikroba antagonis</p>
+                    <p class="text-xs text-slate-400 dark:text-slate-300">Pengendalian ramah lingkungan, biopestisida, dan mikroba antagonis</p>
                 </div>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-100/60 dark:border-emerald-900/40 text-sm text-slate-700 dark:text-emerald-100 leading-relaxed whitespace-pre-line">
@@ -101,7 +101,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Penanganan Kimiawi Aman & Terarah</h3>
-                    <p class="text-xs text-slate-400 dark:text-slate-500">Bahan aktif fungisida/bakterisida/insektisida legal dengan dosis anjuran</p>
+                    <p class="text-xs text-slate-400 dark:text-slate-300">Bahan aktif fungisida/bakterisida/insektisida legal dengan dosis anjuran</p>
                 </div>
             </div>
             <div class="p-4 rounded-2xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-100/60 dark:border-blue-900/40 text-sm text-slate-700 dark:text-blue-100 leading-relaxed whitespace-pre-line">
@@ -117,7 +117,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">Langkah Pencegahan & Manajemen Bedengan</h3>
-                    <p class="text-xs text-slate-400 dark:text-slate-500">Sanitasi lahan, rotasi tanaman, dan perlindungan preventif</p>
+                    <p class="text-xs text-slate-400 dark:text-slate-300">Sanitasi lahan, rotasi tanaman, dan perlindungan preventif</p>
                 </div>
             </div>
             <div class="p-4 rounded-2xl bg-purple-50/40 dark:bg-purple-950/20 border border-purple-100/60 dark:border-purple-900/40 text-sm text-slate-700 dark:text-purple-100 leading-relaxed whitespace-pre-line">
@@ -136,7 +136,7 @@
                     <a href="{{ route('encyclopedia.show', $rel) }}" class="p-4 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 hover:bg-emerald-50/40 dark:hover:bg-slate-700/50 hover:border-primary-200 dark:hover:border-primary-700 transition flex items-center justify-between">
                         <div>
                             <div class="text-xs font-bold text-slate-800 dark:text-slate-200">{{ $rel->name }}</div>
-                            <div class="text-[11px] text-slate-400 dark:text-slate-500 capitalize">Patogen: {{ $rel->pathogen_type }}</div>
+                            <div class="text-[11px] text-slate-400 dark:text-slate-300 capitalize">Patogen: {{ $rel->pathogen_type }}</div>
                         </div>
                         <span class="text-primary-600 dark:text-primary-400 text-xs font-bold">&rarr;</span>
                     </a>

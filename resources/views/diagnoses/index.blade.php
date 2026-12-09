@@ -151,8 +151,7 @@
                         <div class="flex items-center gap-3">
                             {{-- Tombol Hapus --}}
                             <form method="POST" action="{{ route('diagnoses.destroy', $diag) }}"
-                                  x-data
-                                  @submit.prevent="if(confirm('Hapus riwayat diagnosis \"{{ addslashes($diag->detected_disease_name) }}\"?\n\nFoto dan seluruh data akan dihapus permanen.')) $el.submit()">
+                                  onsubmit="return confirm('Hapus riwayat diagnosis \"{{ addslashes($diag->detected_disease_name) }}\"?\\n\\nFoto dan seluruh data akan dihapus permanen.')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"

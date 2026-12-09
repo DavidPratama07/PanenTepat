@@ -158,7 +158,7 @@
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 @foreach($recentDiagnoses as $diag)
-                    <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden hover:shadow-md transition flex flex-col justify-between bg-white dark:bg-slate-750">
+                    <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden hover:shadow-md transition flex flex-col justify-between bg-white dark:bg-slate-900/50">
                         <div class="p-4">
                             <div class="flex items-start gap-3">
                                 <img src="{{ asset('storage/' . $diag->image_path) }}" 

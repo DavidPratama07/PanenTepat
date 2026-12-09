@@ -33,7 +33,7 @@ class AiChatAndSecurityTest extends TestCase
 
         $pageResponse = $this->actingAs($user)->get('/chat');
         $pageResponse->assertStatus(200);
-        $pageResponse->assertSee('Chat AI Pertanian');
+        $pageResponse->assertSee('Sahabat Tani');
 
         $sendResponse = $this->actingAs($user)->post('/chat/send', [
             'message' => 'Cara atasi kutu daun pada cabai?',
@@ -72,7 +72,7 @@ class AiChatAndSecurityTest extends TestCase
         // Klik New Chat -> tampilan chat kosong (tidak menampilkan pesan sesi lama)
         $newChatPage = $this->actingAs($user)->get('/chat?new=1');
         $newChatPage->assertStatus(200);
-        $newChatPage->assertSee('Mulai Konsultasi Pertanian AI');
+        $newChatPage->assertSee('Mulai Konsultasi dengan Sahabat Tani');
         $newChatPage->assertDontSee('Kenapa daun tomat menguning?');
 
         $mock = Mockery::mock(PlantChatAiService::class);

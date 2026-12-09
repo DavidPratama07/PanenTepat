@@ -88,7 +88,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('success', 'Pendaftaran akun PanenTepat Web berhasil! Selamat datang di platform.');
+            ->with('success', 'Pendaftaran akun PanenTepat berhasil! Selamat datang di platform.');
     }
 
     /**

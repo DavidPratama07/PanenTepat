@@ -114,26 +114,26 @@
                         </h3>
 
                         <!-- Symptoms Snippet -->
-                        <div class="text-xs text-slate-600 dark:text-slate-400 mb-4 line-clamp-3 leading-relaxed">
-                            <strong class="text-slate-800 dark:text-slate-200 font-semibold">Gejala:</strong> {{ $disease->symptoms }}
+                        <div class="text-xs text-slate-600 dark:text-slate-300 mb-4 line-clamp-3 leading-relaxed">
+                            <strong class="text-slate-800 dark:text-white font-semibold">Gejala:</strong> {{ $disease->symptoms }}
                         </div>
 
                         <!-- Treatments Preview -->
                         <div class="space-y-2 text-xs bg-slate-50 dark:bg-slate-900/60 p-3 rounded-2xl border border-slate-100 dark:border-slate-700">
                             <div class="line-clamp-2">
                                 <span class="text-emerald-700 dark:text-emerald-400 font-bold">🌿 Organik:</span>
-                                <span class="text-slate-600 dark:text-slate-400">{{ $disease->organic_treatment }}</span>
+                                <span class="text-slate-600 dark:text-slate-300">{{ $disease->organic_treatment }}</span>
                             </div>
                             <div class="line-clamp-2">
                                 <span class="text-blue-700 dark:text-blue-400 font-bold">🧪 Kimiawi:</span>
-                                <span class="text-slate-600 dark:text-slate-400">{{ $disease->chemical_treatment }}</span>
+                                <span class="text-slate-600 dark:text-slate-300">{{ $disease->chemical_treatment }}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Footer Action -->
                     <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-                        <a href="{{ route('diagnoses.create', ['vegetable_id' => $disease->vegetable_id]) }}" class="text-[11px] font-bold text-slate-400 dark:text-slate-500 hover:text-primary-600 dark:hover:text-primary-400">
+                        <a href="{{ route('diagnoses.create', ['vegetable_id' => $disease->vegetable_id]) }}" class="text-[11px] font-bold text-slate-500 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400">
                             + Pindai {{ $disease->vegetable->name }}
                         </a>
                         <a href="{{ route('encyclopedia.show', $disease) }}" class="inline-flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300">

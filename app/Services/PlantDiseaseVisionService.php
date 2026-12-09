@@ -410,7 +410,7 @@ EOT;
     protected function buildPrompt(Vegetable $vegetable): string
     {
         return <<<EOT
-Anda adalah pakar agronomis, fitopatologi, dan perlindungan tanaman hortikultura untuk platform "PanenTepat Web".
+Anda adalah pakar agronomis, fitopatologi, dan perlindungan tanaman hortikultura untuk platform "PanenTepat".
 Tugas Anda adalah mendiagnosis kesehatan tanaman sayuran berdasarkan foto yang dilampirkan.
 
 LANGKAH PERTAMA — VALIDASI GAMBAR:

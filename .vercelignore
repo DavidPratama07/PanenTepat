@@ -1,0 +1,9 @@
+/vendor
+/node_modules
+/.env
+/.env.backup
+/.env.production
+/storage/*.key
+/storage/pail
+/public/hot
+/public/storage

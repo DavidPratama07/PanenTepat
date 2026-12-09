@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Chat AI Pertanian')
-@section('page_title', 'Chat AI Pertanian')
+@section('title', 'Sahabat Tani')
+@section('page_title', 'Sahabat Tani — Asisten AI Pertanian')
 
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-11rem)] min-h-[540px]">
@@ -89,7 +89,7 @@
                 </div>
                 <div class="min-w-0">
                     <h2 class="text-base font-bold text-slate-900 dark:text-white truncate">
-                        {{ $activeSession ? $activeSession->title : 'Percakapan Baru — Asisten Agronomi AI' }}
+                        {{ $activeSession ? $activeSession->title : 'Percakapan Baru — Sahabat Tani' }}
                     </h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400">
                         Tanya seputar hama, penyakit sayuran, pemupukan, dan perawatan lahan
@@ -129,12 +129,12 @@
                     @else
                         <div class="flex justify-start gap-3">
                             <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-1">
-                                AI
+                                ST
                             </div>
                             <div class="max-w-[85%] sm:max-w-[75%] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
                                 <p class="text-sm whitespace-pre-line leading-relaxed">{{ $msg->content }}</p>
                                 <p class="text-[10px] text-slate-400 mt-1.5">
-                                    Asisten PanenTepat · {{ $msg->created_at->format('H:i') }}
+                                    Sahabat Tani · {{ $msg->created_at->format('H:i') }}
                                 </p>
                             </div>
                         </div>
@@ -147,7 +147,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Mulai Konsultasi Pertanian AI</h3>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Mulai Konsultasi dengan Sahabat Tani</h3>
                     <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
                         Tanyakan apa saja mengenai gejala penyakit tanaman, pengendalian hama organik, dosis pupuk, atau tips perawatan sayuran Anda.
                     </p>

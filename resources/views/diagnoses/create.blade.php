@@ -54,7 +54,7 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     @foreach($vegetables as $crop)
-                        <label :class="selectedVegetable == '{{ $crop->id }}' ? 'border-primary-600 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-primary-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-750'"
+                        <label :class="selectedVegetable == '{{ $crop->id }}' ? 'border-primary-600 dark:border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-primary-500/20' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900/50'"
                                class="border rounded-2xl p-3 flex flex-col items-center text-center cursor-pointer transition">
                             <input type="radio" name="vegetable_id" value="{{ $crop->id }}" class="sr-only" x-model="selectedVegetable">
                             <span class="text-3xl mb-1">{{ $cropEmojis[$crop->name] ?? '🌱' }}</span>

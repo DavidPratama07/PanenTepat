@@ -90,7 +90,7 @@
     <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-700/80 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-3">
             <!-- Left: Scanned Photo -->
-            <div class="p-6 bg-slate-50/70 dark:bg-slate-850 border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-700 flex flex-col justify-between items-center text-center">
+            <div class="p-6 bg-slate-50/70 dark:bg-slate-900/60 border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-700 flex flex-col justify-between items-center text-center">
                 <div class="w-full">
                     <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-600 shadow-sm bg-slate-900 group">
                         <img src="{{ asset('storage/' . $diagnosis->image_path) }}" 
@@ -107,7 +107,7 @@
                         <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-primary-50 dark:bg-emerald-950/60 text-primary-700 dark:text-emerald-300 border border-primary-100 dark:border-emerald-800">
                             {{ $diagnosis->vegetable->name }}
                         </span>
-                        <p class="text-xs text-slate-400 italic">{{ $diagnosis->vegetable->scientific_name }}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-300 italic">{{ $diagnosis->vegetable->scientific_name }}</p>
                         @if($diagnosis->plant_block_name)
                             <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
                                 📍 {{ $diagnosis->plant_block_name }}
@@ -116,9 +116,9 @@
                     </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700 w-full text-left text-[11px] text-slate-400">
-                    <div>Waktu Scan: <span class="font-medium text-slate-600 dark:text-slate-300">{{ $diagnosis->created_at->format('d M Y, H:i') }} WIB</span></div>
-                    <div>Pemilik: <span class="font-medium text-slate-600 dark:text-slate-300">{{ $diagnosis->user->name }}</span></div>
+                <div class="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-700 w-full text-left text-xs text-slate-600 dark:text-slate-400 space-y-1">
+                    <div>Waktu Scan: <span class="font-semibold text-slate-800 dark:text-slate-200">{{ $diagnosis->created_at->format('d M Y, H:i') }} WIB</span></div>
+                    <div>Pemilik: <span class="font-semibold text-slate-800 dark:text-slate-200">{{ $diagnosis->user->name }}</span></div>
                 </div>
             </div>
 
@@ -163,7 +163,7 @@
                     </h3>
 
                     <!-- Confidence Gauge -->
-                    <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-750 border border-slate-100 dark:border-slate-700">
+                    <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
                         <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                             <span>Tingkat Akurasi AI</span>
                             <span class="text-primary-600 dark:text-emerald-400 text-sm font-black">{{ $diagnosis->confidence_score }}%</span>
@@ -176,10 +176,10 @@
                 </div>
 
                 <!-- Recovery Status Current Badge -->
-                <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-750 border border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 flex items-center justify-between">
                     <div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">Status Pemulihan Saat Ini</div>
-                        <div class="text-sm font-bold text-slate-800 dark:text-white capitalize mt-0.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Status Pemulihan Saat Ini</div>
+                        <div class="text-base font-bold text-slate-800 dark:text-white capitalize mt-0.5">
                             @if($diagnosis->recovery_status === 'sembuh')
                                 <span class="text-emerald-600 dark:text-emerald-400">✓ Sembuh / Tanaman Sehat</span>
                             @elseif($diagnosis->recovery_status === 'dalam_perawatan')
@@ -208,11 +208,11 @@
                     🔍
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Gejala Visual yang Teramati</h4>
-                    <p class="text-[11px] text-slate-400">Tanda fisik pada daun, batang, atau buah</p>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Gejala Visual yang Teramati</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Tanda fisik pada daun, batang, atau buah</p>
                 </div>
             </div>
-            <div class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-amber-50/30 dark:bg-amber-950/20 p-4 rounded-2xl border border-amber-100/50 dark:border-amber-900/40 flex-1">
+            <div class="text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed bg-amber-50/40 dark:bg-amber-950/20 p-4 rounded-2xl border border-amber-100/60 dark:border-amber-900/40 flex-1">
                 {{ $diagnosis->ai_raw_recommendation['symptoms'] ?? 'Tidak ada data gejala.' }}
             </div>
         </div>
@@ -224,11 +224,11 @@
                     🌿
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Penanganan Organik & Nabati</h4>
-                    <p class="text-[11px] text-slate-400">Solusi ramah lingkungan & bioprotektan</p>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Penanganan Organik & Nabati</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Solusi ramah lingkungan & bioprotektan</p>
                 </div>
             </div>
-            <div class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-emerald-50/30 dark:bg-emerald-950/20 p-4 rounded-2xl border border-emerald-100/50 dark:border-emerald-900/40 flex-1">
+            <div class="text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed bg-emerald-50/40 dark:bg-emerald-950/20 p-4 rounded-2xl border border-emerald-100/60 dark:border-emerald-900/40 flex-1">
                 {{ $diagnosis->ai_raw_recommendation['organic_treatment'] ?? 'Tidak ada data pengobatan organik.' }}
             </div>
         </div>
@@ -240,11 +240,11 @@
                     🧪
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Penanganan Kimiawi Terarah</h4>
-                    <p class="text-[11px] text-slate-400">Pestisida/fungisida anjuran & dosis tepat</p>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Penanganan Kimiawi Terarah</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Pestisida/fungisida anjuran & dosis tepat</p>
                 </div>
             </div>
-            <div class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-blue-50/30 dark:bg-blue-950/20 p-4 rounded-2xl border border-blue-100/50 dark:border-blue-900/40 flex-1">
+            <div class="text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed bg-blue-50/40 dark:bg-blue-950/20 p-4 rounded-2xl border border-blue-100/60 dark:border-blue-900/40 flex-1">
                 {{ $diagnosis->ai_raw_recommendation['chemical_treatment'] ?? 'Tidak ada anjuran kimia.' }}
             </div>
         </div>
@@ -256,11 +256,11 @@
                     🛡️
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Langkah Pencegahan & Sanitasi</h4>
-                    <p class="text-[11px] text-slate-400">Perawatan lahan jangka panjang</p>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Langkah Pencegahan & Sanitasi</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Perawatan lahan jangka panjang</p>
                 </div>
             </div>
-            <div class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-purple-50/30 dark:bg-purple-950/20 p-4 rounded-2xl border border-purple-100/50 dark:border-purple-900/40 flex-1">
+            <div class="text-[15px] text-slate-800 dark:text-slate-200 leading-relaxed bg-purple-50/40 dark:bg-purple-950/20 p-4 rounded-2xl border border-purple-100/60 dark:border-purple-900/40 flex-1">
                 {{ $diagnosis->ai_raw_recommendation['prevention'] ?? 'Tidak ada anjuran pencegahan.' }}
             </div>
         </div>
@@ -282,21 +282,21 @@
                     Status Pemulihan Tanaman
                 </label>
                 <div class="grid grid-cols-3 gap-3" x-data="{ currentStatus: '{{ old('recovery_status', $diagnosis->recovery_status) }}' }">
-                    <label :class="currentStatus === 'sakit' ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-950/40 ring-2 ring-rose-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-750'"
+                    <label :class="currentStatus === 'sakit' ? 'border-rose-500 bg-rose-50/50 dark:bg-rose-950/40 ring-2 ring-rose-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50'"
                            class="border rounded-2xl p-3 text-center cursor-pointer transition">
                         <input type="radio" name="recovery_status" value="sakit" class="sr-only" x-model="currentStatus">
                         <span class="block text-lg mb-0.5">⚠️</span>
                         <span class="text-xs font-bold text-rose-700 dark:text-rose-400">Sakit</span>
                     </label>
 
-                    <label :class="currentStatus === 'dalam_perawatan' ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/40 ring-2 ring-amber-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-750'"
+                    <label :class="currentStatus === 'dalam_perawatan' ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/40 ring-2 ring-amber-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50'"
                            class="border rounded-2xl p-3 text-center cursor-pointer transition">
                         <input type="radio" name="recovery_status" value="dalam_perawatan" class="sr-only" x-model="currentStatus">
                         <span class="block text-lg mb-0.5">⏳</span>
                         <span class="text-xs font-bold text-amber-700 dark:text-amber-400">Dalam Perawatan</span>
                     </label>
 
-                    <label :class="currentStatus === 'sembuh' ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-750'"
+                    <label :class="currentStatus === 'sembuh' ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50'"
                            class="border rounded-2xl p-3 text-center cursor-pointer transition">
                         <input type="radio" name="recovery_status" value="sembuh" class="sr-only" x-model="currentStatus">
                         <span class="block text-lg mb-0.5">🌱</span>

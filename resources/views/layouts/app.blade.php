@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'PanenTepat Web' }} - Platform Kesehatan Tanaman Hortikultura</title>
+    <title>{{ $title ?? 'PanenTepat' }} - Platform Kesehatan Tanaman Hortikultura</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +33,13 @@
                             DEFAULT: '#1E824C',
                             50: '#E8F5E9',
                             100: '#C8E6C9',
+                            200: '#A5D6A7',
+                            300: '#81C784',
+                            400: '#4ADE80',
                             500: '#1E824C',
                             600: '#196F3D',
                             700: '#145A32',
+                            800: '#0F4526',
                             900: '#0B331A',
                             950: '#051E0E',
                         },
@@ -62,9 +67,21 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
         [x-cloak] { display: none !important; }
+        /* Mode Siang Anti-Silau (Soft Sage Tint) */
+        html:not(.dark) .bg-white {
+            background-color: #f4f7f5 !important;
+        }
+        html:not(.dark) .bg-slate-50 {
+            background-color: #e9efe9 !important;
+        }
+        html:not(.dark) input:not([type="checkbox"]):not([type="radio"]),
+        html:not(.dark) textarea,
+        html:not(.dark) select {
+            background-color: #f8fbf9 !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 antialiased flex flex-col md:flex-row transition-colors duration-200"
+<body class="bg-[#e3ebe5] dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 antialiased flex flex-col md:flex-row transition-colors duration-200"
       x-data="{ 
           mobileMenuOpen: false,
           darkMode: document.documentElement.classList.contains('dark'),
@@ -94,11 +111,7 @@
         <!-- App Logo & Branding -->
         <div class="h-20 flex items-center justify-between px-6 border-b border-slate-100 dark:border-slate-700/80">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-700 to-primary-500 flex items-center justify-center shadow-md shadow-primary-500/20 text-white flex-shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                </div>
+                <img src="{{ asset('images/logo.png') }}" alt="PanenTepat" class="w-10 h-10 rounded-xl object-contain shadow-sm flex-shrink-0">
                 <div>
                     <span class="text-xl font-black text-slate-900 dark:text-white tracking-tight block">Panen<span class="text-primary-600 dark:text-emerald-400">Tepat</span></span>
                     <span class="text-[10px] font-bold text-slate-400 dark:text-slate-400 tracking-widest uppercase block">Smart Agri Health</span>
@@ -165,13 +178,13 @@
                 <span>Forum Komunitas Tani</span>
             </a>
 
-            <!-- Chat AI Pertanian -->
+            <!-- Sahabat Tani (Chat AI) -->
             <a href="{{ route('chat.index') }}" 
                class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->routeIs('chat.*') ? 'bg-primary-50 dark:bg-primary-950/40 text-primary-700 dark:text-emerald-400 font-bold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50' }}">
                 <svg class="w-5 h-5 {{ request()->routeIs('chat.*') ? 'text-primary-600 dark:text-emerald-400' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
                 </svg>
-                <span>Chat AI Pertanian</span>
+                <span>Sahabat Tani</span>
             </a>
 
             <div class="pt-6 px-3 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">Komoditas Didukung (5)</div>
@@ -236,7 +249,7 @@
                     </svg>
                 </button>
                 <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white truncate">
-                    {{ $header ?? 'PanenTepat Web' }}
+                    {{ $header ?? 'PanenTepat' }}
                 </h1>
             </div>
 

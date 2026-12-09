@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Autentikasi' }} - PanenTepat Web</title>
+    <title>{{ $title ?? 'Autentikasi' }} - PanenTepat</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}?v=2">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,9 +62,13 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
+        /* Mode Siang Anti-Silau */
+        html:not(.dark) .bg-white {
+            background-color: #f4f7f5 !important;
+        }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 antialiased flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200"
+<body class="bg-[#e3ebe5] dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 antialiased flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200"
       x-data="{
           darkMode: document.documentElement.classList.contains('dark'),
           toggleTheme() {
@@ -105,11 +110,7 @@
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <!-- Logo -->
         <a href="{{ url('/') }}" class="inline-flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary-700 to-primary-500 flex items-center justify-center shadow-lg shadow-primary-500/30 text-white">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                </svg>
-            </div>
+            <img src="{{ asset('images/logo.png') }}" alt="PanenTepat" class="w-12 h-12 rounded-2xl object-contain shadow-md">
             <div class="text-left">
                 <span class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight block">Panen<span class="text-primary-600 dark:text-emerald-400">Tepat</span></span>
                 <span class="text-xs font-semibold text-slate-400 dark:text-slate-400 tracking-wider uppercase block">AI Crop Health</span>
@@ -151,7 +152,7 @@
         </div>
 
         <p class="mt-6 text-center text-xs text-slate-400 dark:text-slate-400">
-            &copy; {{ date('Y') }} PanenTepat Web. Platform Pemantauan Kesehatan Sayuran Hortikultura.
+            &copy; {{ date('Y') }} PanenTepat. Platform Pemantauan Kesehatan Sayuran Hortikultura.
         </p>
     </div>
 </body>
