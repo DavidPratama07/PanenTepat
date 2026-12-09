@@ -113,7 +113,7 @@
                     <!-- Diagnosis Attachment Banner (if any) -->
                     @if($post->diagnosis)
                         <div class="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700 flex items-center gap-3 text-xs">
-                            <img src="{{ asset('storage/' . $post->diagnosis->image_path) }}" 
+                            <img src="{{ $post->diagnosis->image_url }}" 
                                  alt="Lampiran Scan" 
                                  class="w-10 h-10 rounded-lg object-cover bg-slate-200 dark:bg-slate-700"
                                  onerror="this.src='https://placehold.co/60x60?text=Scan';">

@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/diagnoses', [DiagnosisController::class, 'index'])->name('diagnoses.index');
     Route::get('/diagnoses/create', [DiagnosisController::class, 'create'])->name('diagnoses.create');
     Route::post('/diagnoses', [DiagnosisController::class, 'store'])->middleware('throttle:10,1')->name('diagnoses.store');
+    Route::get('/diagnoses/{diagnosis}/image', [DiagnosisController::class, 'image'])->name('diagnoses.image');
     Route::get('/diagnoses/{diagnosis}', [DiagnosisController::class, 'show'])->name('diagnoses.show');
     Route::patch('/diagnoses/{diagnosis}', [DiagnosisController::class, 'update'])->name('diagnoses.update');
     Route::delete('/diagnoses/{diagnosis}', [DiagnosisController::class, 'destroy'])->name('diagnoses.destroy');

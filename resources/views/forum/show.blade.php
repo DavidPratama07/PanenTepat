@@ -62,7 +62,7 @@
         @if($post->diagnosis)
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <img src="{{ asset('storage/' . $post->diagnosis->image_path) }}" 
+                    <img src="{{ $post->diagnosis->image_url }}" 
                          alt="Foto Diagnosis" 
                          class="w-16 h-16 rounded-xl object-cover bg-slate-200 dark:bg-slate-700 flex-shrink-0"
                          onerror="this.src='https://placehold.co/100x100?text=Scan';">

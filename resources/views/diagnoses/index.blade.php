@@ -95,7 +95,7 @@
                     <div>
                         <!-- Thumbnail Header -->
                         <div class="relative h-48 bg-slate-900 overflow-hidden">
-                            <img src="{{ asset('storage/' . $diag->image_path) }}" 
+                            <img src="{{ $diag->image_url }}" 
                                  alt="{{ $diag->detected_disease_name }}" 
                                  class="w-full h-full object-cover object-center hover:scale-105 transition duration-300"
                                  onerror="this.src='https://placehold.co/400x300?text=Scan';">

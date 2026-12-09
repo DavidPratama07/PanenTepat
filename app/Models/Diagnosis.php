@@ -19,6 +19,7 @@ class Diagnosis extends Model
         'is_healthy',
         'confidence_score',
         'image_path',
+        'image_data',
         'plant_block_name',
         'recovery_status',
         'ai_raw_recommendation',
@@ -52,5 +53,14 @@ class Diagnosis extends Model
     public function forumPosts(): HasMany
     {
         return $this->hasMany(ForumPost::class);
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        if (! empty($this->image_data)) {
+            return route('diagnoses.image', $this);
+        }
+
+        return asset('storage/' . $this->image_path);
     }
 }

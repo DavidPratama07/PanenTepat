@@ -93,11 +93,11 @@
             <div class="p-6 bg-slate-50/70 dark:bg-slate-900/60 border-b md:border-b-0 md:border-r border-slate-100 dark:border-slate-700 flex flex-col justify-between items-center text-center">
                 <div class="w-full">
                     <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-600 shadow-sm bg-slate-900 group">
-                        <img src="{{ asset('storage/' . $diagnosis->image_path) }}" 
+                        <img src="{{ $diagnosis->image_url }}" 
                              alt="Foto Scan {{ $diagnosis->vegetable->name }}" 
                              class="w-full h-64 object-cover object-center"
                              onerror="this.src='https://placehold.co/400x400?text=Scan+Tanaman';">
-                        <a href="{{ asset('storage/' . $diagnosis->image_path) }}" target="_blank" 
+                        <a href="{{ $diagnosis->image_url }}" target="_blank" 
                            class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
                             Lihat Foto Asli ↗
                         </a>
